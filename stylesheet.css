@@ -1,0 +1,109 @@
+/* Panel Tint: readable foreground on top of the sampled background.
+ * The background itself is set as an inline style on #panel.
+ *
+ * Fills mirror the panel_button() mixin of the default theme:
+ * hover = fg @ 17%, active = fg @ 28%, active:hover = fg @ 32%.
+ */
+
+#panel.panel-tint-active {
+  transition-duration: 0ms;
+}
+
+#panel.panel-tint-active:overview {
+  transition-duration: 250ms;
+}
+
+/* Compact top bar when a maximized window sits against it: drop the 3px
+ * transparent bottom border on panel buttons (the theme's vertical padding)
+ * and shrink #panel by the same ~0.2em so pill height and top offset stay
+ * identical while the window sits flush underneath. */
+#panel.panel-tint-compact {
+  height: 2em;
+}
+
+#panel.panel-tint-compact .panel-button,
+#panel.panel-tint-compact .panel-button.clock-display .clock,
+#panel.panel-tint-compact .panel-button.screen-recording-indicator,
+#panel.panel-tint-compact .panel-button.screen-sharing-indicator,
+#panel.panel-tint-compact:overview .panel-button,
+#panel.panel-tint-compact:overview .panel-button.clock-display .clock,
+#panel.panel-tint-compact:overview .panel-button.screen-recording-indicator,
+#panel.panel-tint-compact:overview .panel-button.screen-sharing-indicator {
+  border-bottom-width: 0;
+}
+
+/* ---- dark text (light window headers) ---- */
+
+#panel.panel-tint-dark-fg .panel-button {
+  color: #222226;
+}
+
+#panel.panel-tint-dark-fg .panel-button:hover,
+#panel.panel-tint-dark-fg .panel-button:focus,
+#panel.panel-tint-dark-fg .panel-button.clock-display:hover .clock,
+#panel.panel-tint-dark-fg .panel-button.clock-display:focus .clock {
+  box-shadow: inset 0 0 0 100px rgba(34, 34, 38, 0.17);
+}
+
+#panel.panel-tint-dark-fg .panel-button:active,
+#panel.panel-tint-dark-fg .panel-button:checked,
+#panel.panel-tint-dark-fg .panel-button.clock-display:active .clock,
+#panel.panel-tint-dark-fg .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px rgba(34, 34, 38, 0.28);
+}
+
+#panel.panel-tint-dark-fg .panel-button:active:hover,
+#panel.panel-tint-dark-fg .panel-button:checked:hover,
+#panel.panel-tint-dark-fg .panel-button.clock-display:active .clock:hover,
+#panel.panel-tint-dark-fg .panel-button.clock-display:checked .clock:hover {
+  box-shadow: inset 0 0 0 100px rgba(34, 34, 38, 0.32);
+}
+
+#panel.panel-tint-dark-fg .panel-button#panelActivities .workspace-dot {
+  background-color: #222226;
+}
+
+/* ---- light text (dark window headers) ---- */
+
+#panel.panel-tint-light-fg .panel-button {
+  color: #ffffff;
+}
+
+#panel.panel-tint-light-fg .panel-button:hover,
+#panel.panel-tint-light-fg .panel-button:focus,
+#panel.panel-tint-light-fg .panel-button.clock-display:hover .clock,
+#panel.panel-tint-light-fg .panel-button.clock-display:focus .clock {
+  box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.17);
+}
+
+#panel.panel-tint-light-fg .panel-button:active,
+#panel.panel-tint-light-fg .panel-button:checked,
+#panel.panel-tint-light-fg .panel-button.clock-display:active .clock,
+#panel.panel-tint-light-fg .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.28);
+}
+
+#panel.panel-tint-light-fg .panel-button:active:hover,
+#panel.panel-tint-light-fg .panel-button:checked:hover,
+#panel.panel-tint-light-fg .panel-button.clock-display:active .clock:hover,
+#panel.panel-tint-light-fg .panel-button.clock-display:checked .clock:hover {
+  box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.32);
+}
+
+#panel.panel-tint-light-fg .panel-button#panelActivities .workspace-dot {
+  background-color: #ffffff;
+}
+
+/* ---- keep the filled privacy indicators as the theme draws them ---- */
+
+#panel.panel-tint-dark-fg .panel-button.screen-recording-indicator,
+#panel.panel-tint-light-fg .panel-button.screen-recording-indicator {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 100px #c01c28;
+}
+
+#panel.panel-tint-dark-fg .panel-button.screen-sharing-indicator,
+#panel.panel-tint-light-fg .panel-button.screen-sharing-indicator {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 100px #e66100;
+}

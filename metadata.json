@@ -1,0 +1,7 @@
+{
+  "uuid": "panel-tint@matheus-inacio.com",
+  "name": "Panel Tint",
+  "description": "Paints the top bar with the colour of the maximized window below it, and flips the bar text between light and dark to stay readable. Event-driven: no polling, no work when nothing changes.",
+  "shell-version": ["51"],
+  "url": "https://github.com/matheus-inacio/panel-tint"
+}
