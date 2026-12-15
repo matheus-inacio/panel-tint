@@ -32,6 +32,29 @@
   border-bottom-width: 0;
 }
 
+/* PanelMenu.ButtonBox.vfunc_allocate gives its child the full [0, height]
+ * box, ignoring its own border widths. Normally border-top == border-bottom
+ * (3px) so the child still lands centered inside the inset box-shadow pill;
+ * with border-bottom-width: 0 the pill sits at [3px, height] while the child
+ * would stay centered in [0, height] (1.5px too high). Shifting the direct
+ * child down by 3px via margin-top re-centers it inside the pill while
+ * keeping the button's own hit box flush with the top screen edge.
+ *
+ * .clock-display puts the border on .clock (St.Label), which already
+ * respects its own content box, so skip .clock-display's wrapper and only
+ * align its sibling .messages-indicator (DND dot). */
+#panel.panel-tint-compact .panel-button > * {
+  margin-top: 3px;
+}
+
+#panel.panel-tint-compact .panel-button.clock-display > * {
+  margin-top: 0;
+}
+
+#panel.panel-tint-compact .panel-button.clock-display .messages-indicator {
+  margin-top: 3px;
+}
+
 /* ---- dark text (light window headers) ---- */
 
 #panel.panel-tint-dark-fg .panel-button {
